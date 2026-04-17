@@ -16,7 +16,7 @@ spec:
       - name: payment-processor
         image: snehasingh3/payment-processor:latest
         ports:
-        - containerPort: 8080
+        - containerPort: 8081  # Changed from 8080 to avoid Jenkins conflict
 ---
 apiVersion: v1
 kind: Service
@@ -28,5 +28,5 @@ spec:
     app: payment-processor
   ports:
     - protocol: TCP
-      port: 80
-      targetPort: 8080
+      port: 8888        # Access your app at http://localhost:8888
+      targetPort: 8081  # Points to the container port
